@@ -1,0 +1,3 @@
+LIBRARY IVIExtension.dll
+EXPORTS
+    ?registerAppDescriptions@QIVIBuiltInSystemUI@@QAAXVQString@@00W4SliderType@1@III_N@Z

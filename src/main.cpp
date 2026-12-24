@@ -9,6 +9,7 @@
 #include "DeviceLog.h"
 #include "HmiShellBridge.h"
 #include "CaptureController.h"
+#include "MinimizedTile.h"
 
 static const int surfaceHeight = 1024;
 
@@ -58,6 +59,7 @@ int main(int argc, char *argv[])
         return 1;
     shell.viewerObject()->setTranslatedApplicationName(app.applicationName());
     shell.viewerObject()->setMainText(app.applicationName());
+    MinimizedTile tile;
     shell.exposeToQml();
     view.rootContext()->setContextProperty(QLatin1String("surfaceHeight"), surfaceHeight);
     view.rootContext()->setContextProperty(QLatin1String("storage"), &capture);

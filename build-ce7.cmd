@@ -17,6 +17,8 @@ exit /b %result%
 
 :build
 py -B "%~dp0project\build_worker.py" || exit /b 1
+rem The SDK declares this tile API but its supplied import library omits it.
+"%VS90COMNTOOLS%..\..\VC\ce\bin\x86_arm\lib.exe" /nologo /machine:THUMB /def:..\project\TileDescription.def /out:TileDescription.lib || exit /b 1
 "%QMAKE%" -spec wince70-toradex-armv4i-msvc2008 ..\project\SensusCapture.pro || exit /b 1
 nmake /nologo || exit /b 1
 

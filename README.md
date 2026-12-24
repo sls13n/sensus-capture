@@ -103,6 +103,11 @@ Sensus closes the view. Update `\HDD3\Qt\0x00000081\app\` from the staged
 from Applications. If the device has loose QML, keep it in sync with the
 executable because loose QML takes priority over embedded resources.
 
+Press **Home** and check that the fourth tile shows the arrow icon and
+**Sensus Capture**. Tap the tile and check that the maximized view shows
+the buttons and status without the tile icon or title. Expand the radio
+and press **Home** again. The fourth tile should still show the icon and name.
+
 The [historical VBF installation notes](INSTALLATION.md) describe the
 earlier greeting build. The old VBF spec does not include the storage
 worker and reader DLLs. Use the complete folder build for this version.
@@ -127,6 +132,10 @@ py -B -m unittest discover -s ..\sensus-dump\tests -b
 - `src/main.cpp` uses the SDK's HMI bridge and maps screen touches into the
   bottom-aligned Qt viewport. The maximized tile retains the surrounding
   Sensus controls.
+- `src/MinimizedTile.cpp` sends the icon and name to the Sensus shell when
+  minimized and clears them when maximized. The build uses
+  `project/TileDescription.def` to link the tile API missing from the SDK's
+  import library.
 - `src/CaptureController.cpp` handles buttons and USB polling. `Session.h`
   shares operation progress and cancellation with the native worker.
 - `src/worker/Ihu30.h` adapts both upstream capture routines, while

@@ -11,7 +11,8 @@ SENSUS_SDK = $$clean_path($$(SENSUS_SDK))
 
 SENSUS_SPA_NO_DEFAULT_MAIN = 1
 include("$$SENSUS_SDK/spa/sensus_spa.pri")
+LIBS += $$quote($$OUT_PWD/TileDescription.lib)
 
-SOURCES += ../src/main.cpp ../src/CaptureController.cpp
-HEADERS += ../src/CaptureController.h ../src/Session.h ../src/Catalog.h ../src/LocalPaths.h
+SOURCES += ../src/main.cpp ../src/CaptureController.cpp ../src/MinimizedTile.cpp
+HEADERS += ../src/CaptureController.h ../src/Session.h ../src/Catalog.h ../src/LocalPaths.h ../src/MinimizedTile.h
 RESOURCES += SensusCapture.qrc
