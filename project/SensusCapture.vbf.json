@@ -1,11 +1,14 @@
 {
   "dest": "HDD4\\z\\..\\..\\HDD3\\Qt\\0x00000081\\app\\",
   "part_number": "32218469",
-  "version": "SE",
+  "version": "SF",
   "ecu_address": "0x1201",
   "files": [
     { "path": "../build/0x00000081/app/ManifestFile.ini" },
     { "path": "../build/0x00000081/app/SensusCapture.exe" },
+    { "path": "../build/0x00000081/app/CaptureWorker.exe" },
+    { "path": "../build/0x00000081/app/nor-reader.dll" },
+    { "path": "../build/0x00000081/app/emmc-reader.dll" },
     { "path": "../build/0x00000081/app/icon.png" },
     { "path": "../build/0x00000081/app/otaicon.png" },
     { "path": "../build/0x00000081/app/miniicon.png" },
