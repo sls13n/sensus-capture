@@ -103,6 +103,14 @@ Sensus closes the view. Update `\HDD3\Qt\0x00000081\app\` from the staged
 from Applications. If the device has loose QML, keep it in sync with the
 executable because loose QML takes priority over embedded resources.
 
+The IHU-3.0 launcher keeps icon copies across reboots. When updating this
+development install, check the existing `0x00000081001.png` under each of
+`\SD\Qt\APPICON`, `\SD\Qt\OTAICON` and `\SD\Qt\MINIICON`. If they still
+match Capture's old icons, back them up and refresh them from `icon.png`,
+`otaicon.png` and `miniicon.png`, respectively. Keep the cached filenames.
+Reboot to reload the icons and check that the white arrow and tray fit
+above both lines of the **Sensus Capture** label in **Applications**.
+
 Press **Home** and check that the fourth tile shows a white arrow and tray
 beside **Sensus Capture** on the system tile background.
 Tap the tile and check that the maximized view shows
@@ -127,10 +135,12 @@ py -B -m unittest discover -s ..\sensus-dump\tests -b
 - `app/` contains the manifest, launcher icon, tile and `qml/main.qml`.
   Save `ManifestFile.ini` as UTF-16LE with a BOM (`FF FE`) for QtArbiter.
 - `data/LocalSettings.ini` supplies the initial writable settings.
-- `project/SensusCapture.pro` links the shared SDK. `project/icon.svg` supplies
-  the 84 × 84 launcher and OTA icons. Render `project/tile.svg` with a
-  transparent background for `app/tile.png` (176 × 176) and the fallback
-  `app/miniicon.png` (80 × 80).
+- `project/SensusCapture.pro` links the shared SDK.
+- `project/tile.svg` supplies the white arrow and tray on a transparent
+  background. Render the full SVG, including its margins, at 84 × 84 for
+  `app/icon.png` and `app/otaicon.png`, 176 × 176 for `app/tile.png`, and
+  80 × 80 for `app/miniicon.png`. The two-tone button inside the app uses
+  `project/capture.svg` and `project/capture.png`.
 - `src/main.cpp` uses the SDK's HMI bridge and maps screen touches into the
   bottom-aligned Qt viewport. The maximized tile retains the surrounding
   Sensus controls.

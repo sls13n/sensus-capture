@@ -2,7 +2,7 @@
 
 import unittest
 from PySide6.QtCore import QObject, QPoint, QPointF, Qt, QUrl, Property, Signal, Slot
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QImage
 from PySide6.QtQuick import QQuickView
 from PySide6.QtTest import QTest
 import capture_assets  # Registers the same paths as the CE executable.
@@ -72,6 +72,23 @@ class Tile(unittest.TestCase):
         for x in (176, 382, 588):
             QTest.mouseClick(self.view, Qt.LeftButton, Qt.NoModifier, QPoint(x, 586 - 448))
         return self.storage.calls
+
+    def test_launcher_icon(self):
+        icon = QImage(":/icon.png")
+        self.assertEqual((icon.width(), icon.height()), (84, 84))
+        self.assertEqual(icon, QImage("app/otaicon.png"))
+        # Keep the artwork inside the central 56 pixels, clear of the label.
+        visible = []
+        for y in range(icon.height()):
+            for x in range(icon.width()):
+                color = icon.pixelColor(x, y)
+                if color.alpha():
+                    visible.append((x, y))
+                    self.assertEqual(color.getRgb()[:3], (255, 255, 255))
+        self.assertTrue(visible)
+        for axis in zip(*visible):
+            self.assertGreaterEqual(min(axis), 14)
+            self.assertEqual(min(axis) + max(axis), 83)
 
     def test_alignment(self):
         buttons = self.row.childItems()
