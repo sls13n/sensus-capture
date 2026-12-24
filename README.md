@@ -103,8 +103,9 @@ Sensus closes the view. Update `\HDD3\Qt\0x00000081\app\` from the staged
 from Applications. If the device has loose QML, keep it in sync with the
 executable because loose QML takes priority over embedded resources.
 
-Press **Home** and check that the fourth tile shows the arrow icon and
-**Sensus Capture**. Tap the tile and check that the maximized view shows
+Press **Home** and check that the fourth tile shows a white arrow and tray
+beside **Sensus Capture** on the system tile background.
+Tap the tile and check that the maximized view shows
 the buttons and status without the tile icon or title. Expand the radio
 and press **Home** again. The fourth tile should still show the icon and name.
 
@@ -126,9 +127,10 @@ py -B -m unittest discover -s ..\sensus-dump\tests -b
 - `app/` contains the manifest, launcher icon, tile and `qml/main.qml`.
   Save `ManifestFile.ini` as UTF-16LE with a BOM (`FF FE`) for QtArbiter.
 - `data/LocalSettings.ini` supplies the initial writable settings.
-- `project/SensusCapture.pro` links the shared SDK. `project/icon.svg` is the
-  source for the 84 × 84 launcher and OTA icons, 80 × 80 minimized icon
-  and 176 × 176 tile.
+- `project/SensusCapture.pro` links the shared SDK. `project/icon.svg` supplies
+  the 84 × 84 launcher and OTA icons. Render `project/tile.svg` with a
+  transparent background for `app/tile.png` (176 × 176) and the fallback
+  `app/miniicon.png` (80 × 80).
 - `src/main.cpp` uses the SDK's HMI bridge and maps screen touches into the
   bottom-aligned Qt viewport. The maximized tile retains the surrounding
   Sensus controls.

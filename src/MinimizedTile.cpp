@@ -5,7 +5,7 @@
 #include <QTimer>
 
 MinimizedTile::MinimizedTile()
-    : m_icon(DeviceLog::appNativeFilePath("tile.png"))
+    : m_icon(DeviceLog::appFilePath("tile.png"))
 {
     // The Qt viewer reports both the Home tile and a hidden app as 0 x 0.
     // Use the shell event so switching from radio to Home refreshes the icon.
