@@ -1,0 +1,11 @@
+/app/*.exe
+/app/*-reader.dll
+/app/*.log
+/build/
+/project/Makefile*
+/project/moc_*.cpp
+/project/qrc_*.cpp
+/project/*.obj
+/project/*.pro.user*
+__pycache__/
+*.py[cod]

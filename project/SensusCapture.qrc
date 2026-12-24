@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="qml/main.qml">../app/qml/main.qml</file>
+        <file alias="qml/ActionButton.qml">../app/qml/ActionButton.qml</file>
+        <file alias="icons/capture.png">capture.png</file>
+        <file alias="icons/copy.png">copy.png</file>
+        <file alias="icons/delete.png">delete.png</file>
+        <file alias="icon.png">../app/icon.png</file>
+    </qresource>
+</RCC>

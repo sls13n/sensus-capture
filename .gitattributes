@@ -1,0 +1,3 @@
+*.cmd text eol=crlf
+app/ManifestFile.ini binary
+*.png binary
